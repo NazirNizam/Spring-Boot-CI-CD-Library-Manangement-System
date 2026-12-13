@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Shared brand panel used by login.html and register.html -->
+  <aside class="brand" th:fragment="brand">
+    <div class="brand-name">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
+        <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>
+      </svg>
+      <span>Library Management System</span>
+    </div>
+    <div>
+      <h2>Every book,<br>one account.</h2>
+      <p>Search the catalogue, borrow and renew titles, and track your due dates.</p>
+    </div>
+    <p class="help">Need help? Ask at the front desk.</p>
+  </aside>
+</body>
+</html>
