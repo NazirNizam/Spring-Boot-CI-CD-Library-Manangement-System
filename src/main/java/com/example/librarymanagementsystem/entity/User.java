@@ -1,4 +1,4 @@
-package com.example.librarymanagement.entity;
+package com.example.librarymanagementsystem.entity;
 
 import jakarta.persistence.*;
 
@@ -10,23 +10,12 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 50)
-    private String username;
-
-    @Column(nullable = false, length = 255)
-    private String password;
-
-    @Column(unique = true, length = 100)
     private String email;
+    private String username;
+    private String password;
+    private String role;
 
-    public User() {
-    }
-
-    public User(String username, String password, String email) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-    }
+    public User() {}
 
     public void setId(Long id) {
         this.id = id;
@@ -60,4 +49,11 @@ public class User {
         return password;
     }
 
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getRole() {
+        return role;
+    }
 }
