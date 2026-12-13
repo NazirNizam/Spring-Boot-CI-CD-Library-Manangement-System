@@ -1,19 +1,14 @@
+# Default shared settings for all environments.
+# Overridden by profiles as necessary (dev, prod, test)
 spring:
   application:
     name: librarymanagementsystem
-  datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/library_db}
-    username: ${DB_USERNAME:library_user}
-    password: ${DB_PASSWORD}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Used only when no profile is set explicitly (SPRING_PROFILES_ACTIVE / --spring.profiles.active).
+  profiles:
+    default: dev
 
   jpa:
+    open-in-view: false
     hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-
-  thymeleaf:
-    cache: false
+      ddl-auto: none   # safe default, each profile overrides as needed

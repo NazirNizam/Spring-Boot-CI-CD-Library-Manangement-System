@@ -1,0 +1,20 @@
+# Test. In-memory H2 so tests need no Docker or MySQL.
+spring:
+  docker:
+    compose:
+      enabled: false
+
+  datasource:
+    # NON_KEYWORDS=USER lets H2 accept the table name "user" used by the User entity.
+    url: jdbc:h2:mem:library_test;MODE=MySQL;DB_CLOSE_DELAY=-1;NON_KEYWORDS=USER
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  thymeleaf:
+    cache: false
