@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Library Management System</title>
+  <link rel="stylesheet" href="../static/css/auth.css" th:href="@{/css/auth.css}">
+</head>
+<body>
+<div class="auth">
+
+  <!-- Static copy so the page looks right when opened directly in a browser.
+       At runtime Thymeleaf replaces this whole element with fragments/brand.html. -->
+  <aside class="brand" th:replace="~{fragments/brand :: brand}">
+    <div class="brand-name">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
+        <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>
+      </svg>
+      <span>Library Management System</span>
+    </div>
+    <div>
+      <h2>Every book,<br>one account.</h2>
+      <p>Search the catalogue, borrow and renew titles, and track your due dates.</p>
+    </div>
+    <p class="help">Need help? Ask at the front desk.</p>
+  </aside>
+
+  <main class="panel">
+    <div class="card">
+      <h1>Welcome back</h1>
+      <p class="lead">Log in to manage your loans and reservations.</p>
+
+      <!-- Spring Security adds ?error and ?logout to the login URL -->
+      <div class="alert alert-error" role="alert" th:if="${param.error}">
+        Invalid email or password.
+      </div>
+      <div class="alert alert-success" role="status" th:if="${param.logout}">
+        You have been logged out.
+      </div>
+      <div class="alert alert-success" role="status" th:if="${param.registered}">
+        Account created. You can log in now.
+      </div>
+
+      <!-- th:action adds the CSRF token automatically -->
+      <form th:action="@{/login}" method="post">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="text" id="email" name="email" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password">
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" name="remember-me"> Remember me
+          </label>
+          <a th:href="@{/forgot-password}">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">Log in</button>
+      </form>
+
+      <p class="switch">New to the library? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>
