@@ -1,0 +1,37 @@
+# Production. MySQL runs in Docker via compose.yaml.
+spring:
+  docker:
+    compose:
+      enabled: false   # the prod containers are managed outside the app
+
+  datasource:
+    url: ${DB_URL}              # e.g. jdbc:mysql://mysql:3306/library_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # never let Hibernate change the prod schema
+    show-sql: false
+
+  thymeleaf:
+    cache: true
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:true}   # set to false only if prod is served over plain HTTP
+
+logging:
+  level:
+    root: WARN
+    com.example.librarymanagementsystem: INFO

@@ -1,0 +1,23 @@
+# Local development. MySQL runs in Docker via compose.yaml.
+spring:
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+      lifecycle-management: start-and-stop
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # no Flyway yet: Hibernate creates/updates tables from entities
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    com.example.librarymanagementsystem: DEBUG
+    org.springframework.security: DEBUG
